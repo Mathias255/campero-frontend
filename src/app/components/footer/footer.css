@@ -1,0 +1,11 @@
+.footer {
+  background-color: var(--campero-green);
+  color: white;
+  padding: 40px 0;
+  margin-top: 50px;
+}
+
+.footer a {
+  color: var(--campero-orange);
+  text-decoration: none;
+}

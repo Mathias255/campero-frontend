@@ -1,1 +1,34 @@
-/* You can add global styles to this file, and also import other style files */
+/* Paleta de Colores Campero */
+:root {
+  --verde-campero: #008751;
+  --naranja-campero: #f39200;
+}
+
+.navbar {
+  background-color: var(--verde-campero) !important;
+}
+
+.btn-warning, .btn-cart-nav {
+  background-color: var(--naranja-campero) !important;
+  border: none;
+  color: white !important;
+  font-weight: bold;
+}
+
+.btn-warning:hover {
+  background-color: #d68100 !important;
+}
+
+.text-success {
+  color: var(--verde-campero) !important;
+}
+
+/* Efecto para las tarjetas de productos */
+.card {
+  transition: transform 0.3s ease;
+  border-radius: 15px;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}

@@ -1,0 +1,44 @@
+/* Fuente global */
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Tarjeta estilo moderno */
+.card {
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+}
+
+.card:hover {
+    box-shadow: 0 14px 28px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.05);
+}
+
+/* Imagen con zoom suave */
+.card img {
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* Precio que resalta */
+.card-text {
+    color: var(--campero-green);
+    font-size: 1.25rem;
+    letter-spacing: -0.5px;
+}
+
+/* Botón con efecto de presión */
+.btn-campero {
+    border-radius: 50px; /* Bordes redondeados tipo cápsula */
+    box-shadow: 0 4px 0px #b36b00; /* Efecto 3D */
+    transition: all 0.1s;
+}
+
+.btn-campero:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0px #b36b00;
+}
