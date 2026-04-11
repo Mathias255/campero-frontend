@@ -1,11 +1,18 @@
-<div class="container mt-4">
-  <div class="text-center p-5 bg-light rounded">
-    <h1>Bienvenido a Campero 🍗</h1>
-    <p>El mejor pollo frito ahora en línea</p>
-    <button class="btn btn-danger" routerLink="/menu">
-      Ver Menú
-    </button>
-  </div>
-
-  <app-productos></app-productos>
-</div>
+// ... dentro del template ...
+    <div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+      <div class="text-center p-5 shadow-lg rounded-5 bg-white border-top border-warning border-5">
+        
+        <img src="assets/logo/Pollo_Campero_Logo-2024.webp" 
+             alt="Logo Campero" 
+             class="img-fluid mb-4" 
+             style="max-width: 300px;">
+             
+        <h1 class="fw-bold display-5">¡Bienvenido a Campero! 🍗</h1>
+        <p class="fs-4 text-muted">El mejor pollo frito ahora en línea</p>
+        
+        <button routerLink="/menu" class="btn-campero-lg mt-4">
+          VER MENÚ
+        </button>
+      </div>
+    </div>
+// ...

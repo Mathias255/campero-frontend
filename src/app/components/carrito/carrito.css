@@ -1,0 +1,28 @@
+/* Esto asegura que los estilos NO se escapen al resto de la página */
+.invoice-container-main { 
+    all: initial; /* Resetea interferencias externas */
+    font-family: 'Inter', sans-serif;
+}
+
+/* Usa nombres de clases muy específicos */
+.invoice-card-digital {
+    width: 100%;
+    max-width: 450px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 16px;
+    padding: 0;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Cambia 'table' por algo único */
+.invoice-table-items {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Esto evitará que las imágenes del menú se rompan */
+.invoice-logo-img {
+    width: 80px !important;
+    height: auto !important;
+}

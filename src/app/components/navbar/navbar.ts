@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, computed } from '@angular/core'; // Importamos computed
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart';
 
@@ -11,5 +11,7 @@ import { CartService } from '../../services/cart';
 })
 export class NavbarComponent {
   private cartService = inject(CartService);
-  cartCount = this.cartService.countItems;
+
+  // Usamos 'computed' para contar los elementos de la señal 'items' en tiempo real
+  cartCount = computed(() => this.cartService.items().length);
 }

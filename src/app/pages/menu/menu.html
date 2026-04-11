@@ -1,1 +1,18 @@
-<p>menu works!</p>
+<nav id="navbar-campero-oficial">
+  <div class="grid-fluid-categorias">
+    @for (cat of categorias; track cat.id) {
+      <div class="cat-slot" 
+           [class.is-selected]="categoriaActual() === cat.id"
+           (click)="filtrar(cat.id)">
+        <div class="icon-frame">
+          <img [src]="cat.img" [alt]="cat.nombre">
+        </div>
+        <span class="cat-name">{{ cat.nombre }}</span>
+      </div>
+    }
+  </div>
+</nav>
+
+<div class="header-seccion">
+  <h1>{{ categoriaActual() | uppercase }}</h1>
+</div>

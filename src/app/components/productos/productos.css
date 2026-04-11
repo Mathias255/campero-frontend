@@ -1,44 +1,28 @@
-/* Fuente global */
-* {
-    font-family: 'Poppins', sans-serif;
-}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.menu-page { background-color: #f4f4f4; min-height: 100vh; }
 
-/* Tarjeta estilo moderno */
-.card {
-    border: none;
-    border-radius: 20px;
-    background: #ffffff;
-    transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+/* Navegación */
+.nav-item { min-width: 80px; cursor: pointer; transition: 0.3s; }
+.icon-circle {
+  width: 50px; height: 50px; background: #fff;
+  border-radius: 50%; margin: 0 auto 5px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 5px; border: 2px solid transparent;
 }
+.active .icon-circle { border-color: #f39200; transform: scale(1.1); }
+.nav-label { font-size: 10px; font-weight: 800; color: #777; text-transform: uppercase; }
+.active .nav-label { color: #333; }
+.active-indicator { height: 3px; background: #f39200; width: 0; margin: 5px auto 0; transition: 0.3s; }
+.active .active-indicator { width: 25px; }
 
-.card:hover {
-    box-shadow: 0 14px 28px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.05);
-}
-
-/* Imagen con zoom suave */
-.card img {
-    transition: transform 0.5s ease;
-}
-
-.card:hover img {
-    transform: scale(1.1) rotate(2deg);
-}
-
-/* Precio que resalta */
-.card-text {
-    color: var(--campero-green);
-    font-size: 1.25rem;
-    letter-spacing: -0.5px;
-}
-
-/* Botón con efecto de presión */
-.btn-campero {
-    border-radius: 50px; /* Bordes redondeados tipo cápsula */
-    box-shadow: 0 4px 0px #b36b00; /* Efecto 3D */
-    transition: all 0.1s;
-}
-
-.btn-campero:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0px #b36b00;
+/* Tarjetas */
+.product-card { transition: transform 0.2s ease; }
+.product-card:hover { transform: translateY(-5px); }
+.img-container { height: 140px; display: flex; align-items: center; justify-content: center; }
+.main-img { max-height: 120px; object-fit: contain; }
+.product-title { font-size: 0.85rem; height: 35px; overflow: hidden; color: #444; }
+.price-text { color: #a4b01d; font-weight: 800; font-size: 1.1rem; }
+.btn-add-campero {
+  background: #f39200; color: white; border: none;
+  border-radius: 20px; padding: 7px; font-weight: bold; font-size: 0.8rem;
 }

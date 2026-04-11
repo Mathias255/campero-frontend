@@ -1,34 +1,24 @@
-/* Paleta de Colores Campero */
-:root {
-  --verde-campero: #008751;
-  --naranja-campero: #f39200;
+.btn-cart-nav {
+    background-color: #f39200; /* Naranja Campero */
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 8px 18px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-.navbar {
-  background-color: var(--verde-campero) !important;
+.btn-cart-nav:hover {
+    background-color: #d68100;
+    transform: translateY(-2px);
 }
 
-.btn-warning, .btn-cart-nav {
-  background-color: var(--naranja-campero) !important;
-  border: none;
-  color: white !important;
-  font-weight: bold;
+.badge {
+    font-size: 0.75rem;
+    padding: 0.4em 0.6em;
 }
 
-.btn-warning:hover {
-  background-color: #d68100 !important;
-}
-
-.text-success {
-  color: var(--verde-campero) !important;
-}
-
-/* Efecto para las tarjetas de productos */
-.card {
-  transition: transform 0.3s ease;
-  border-radius: 15px;
-}
-
-.card:hover {
-  transform: translateY(-10px);
+.nav-link:hover {
+    color: #f39200 !important;
 }

@@ -1,53 +1,57 @@
-<div class="container mt-5">
-  <h2 class="fw-bold" style="color: #a4b01d;">Resumen de tu Pedido 🍗</h2>
-  
-  <div class="row">
-    <div class="col-md-8">
-      @for (item of items(); track $index) {
-        <div class="card mb-2 border-0 shadow-sm p-3 d-flex flex-row align-items-center">
-          <img [src]="item.imagen" style="width: 50px;" class="me-3">
-          <div class="flex-grow-1">
-            <h6 class="mb-0 fw-bold">{{ item.nombre }}</h6>
-            <span class="text-muted small">Precio base: ${{ item.precio.toFixed(2) }}</span>
-          </div>
-          <button (click)="quitar($index)" class="btn btn-sm text-danger border-0">Eliminar</button>
-        </div>
-      } @empty {
-        <div class="text-center p-5">
-          <h5>No hay nada por aquí... ¡Ve al menú!</h5>
-          <a routerLink="/menu" class="btn text-white mt-3" style="background-color: #f39200;">Ver Menú</a>
-        </div>
-      }
-    </div>
-
-    <div class="col-md-4">
-      <div class="card p-4 shadow border-0 rounded-4">
-        <h4 class="fw-bold mb-4">Totales</h4>
-        
-        <div class="d-flex justify-content-between mb-2">
-          <span>Subtotal:</span>
-          <span>${{ subtotal().toFixed(2) }}</span>
-        </div>
-        
-        <div class="d-flex justify-content-between mb-2 text-muted">
-          <span>IVA (15%):</span>
-          <span>${{ iva().toFixed(2) }}</span>
-        </div>
-        
-        <hr>
-        
-        <div class="d-flex justify-content-between mb-4">
-          <span class="fs-5 fw-bold">Total Final:</span>
-          <span class="fs-5 fw-bold" style="color: #a4b01d;">${{ total().toFixed(2) }}</span>
-        </div>
-
-        <button (click)="generarFactura()" 
-                [disabled]="items().length === 0"
-                class="btn btn-warning text-white w-100 fw-bold py-3 shadow-sm" 
-                style="background-color: #f39200; border-radius: 12px;">
-          PAGAR Y GENERAR FACTURA
-        </button>
+<div class="invoice-card">
+  <div class="invoice-header">
+    <div class="brand">
+      <img src="assets/logo/Pollo_Campero_Logo-2024.webp" alt="Logo" class="invoice-logo">
+      <div class="brand-details">
+        <h1>POLLO CAMPERO</h1>
+        <p>Sabor tierno, jugoso y crujiente</p>
       </div>
     </div>
+    <div class="invoice-meta">
+      <span class="invoice-number">Ticket #{{ numFactura }}</span>
+      <span class="invoice-date">{{ fecha | date:'short' }}</span>
+    </div>
+  </div>
+
+  <div class="invoice-body">
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>Descripción</th>
+          <th class="qty">Cant.</th>
+          <th class="price">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of cartItems(); track item.nombre) {
+          <tr>
+            <td>{{ item.nombre }}</td>
+            <td class="qty">1</td>
+            <td class="price">${{ item.precio.toFixed(2) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="invoice-summary">
+    <div class="summary-line">
+      <span>Subtotal</span>
+      <span>${{ (total() / 1.15).toFixed(2) }}</span>
+    </div>
+    <div class="summary-line">
+      <span>IVA (15%)</span>
+      <span>${{ (total() - (total() / 1.15)).toFixed(2) }}</span>
+    </div>
+    <div class="summary-line total-highlight">
+      <span>TOTAL PAGADO</span>
+      <span>${{ total().toFixed(2) }}</span>
+    </div>
+  </div>
+
+  <div class="invoice-footer">
+    <button (click)="limpiarCarrito()" class="btn-clear">Nueva Compra</button>
+    <div class="barcode"></div>
+    <p class="thanks">¡Vuelve pronto!</p>
   </div>
 </div>

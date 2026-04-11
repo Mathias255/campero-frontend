@@ -4,26 +4,31 @@ export interface Producto {
   nombre: string;
   precio: number;
   imagen: string;
+  categoria: string;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartService {
-  private cartItems = signal<Producto[]>([]);
+  // Cambiamos el nombre a 'items' para que coincida con el componente
+  public items = signal<Producto[]>([]);
 
-  countItems = computed(() => this.cartItems().length);
-  
-  // El subtotal es la suma simple de los productos
-  subtotal = computed(() => this.cartItems().reduce((acc, p) => acc + p.precio, 0));
-  
-  // Cálculo del IVA (15% en Ecuador)
-  iva = computed(() => this.subtotal() * 0.15);
-  
-  // Total final con impuestos
-  totalFinal = computed(() => this.subtotal() + this.iva());
+  // Creamos la señal 'total'
+  public total = computed(() => this.items().reduce((acc, p) => acc + p.precio, 0));
 
-  getCart() { return this.cartItems; }
-  addToCart(product: Producto) { this.cartItems.update(items => [...items, product]); }
-  removeItem(index: number) { this.cartItems.update(items => items.filter((_, i) => i !== index)); }
+  getCart() { return this.items; }
+
+  addToCart(product: Producto) {
+    this.items.update(prev => [...prev, product]);
+  }
+
+  removeItem(index: number) {
+    this.items.update(prev => prev.filter((_, i) => i !== index));
+  }
+
+  // Añadimos la función clearCart que faltaba
+  clearCart() {
+    this.items.set([]);
+  }
 }

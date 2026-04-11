@@ -1,28 +1,38 @@
-<div class="container my-5">
-  <h2 class="text-center fw-bold mb-4" style="color: #a4b01d;">Nuestro Menú 🍗</h2>
-  <div class="row g-4">
-    @for (p of productos; track p.nombre) {
-      <div class="col-md-3">
-        <div class="card h-100 border-0 shadow-sm text-center p-3">
-          <img [src]="p.imagen" class="img-fluid mx-auto" style="max-height: 140px;">
-          <div class="card-body">
-            <h6 class="fw-bold">{{ p.nombre }}</h6>
-            <p class="fw-bold fs-5" style="color: #a4b01d;">${{ p.precio.toFixed(2) }}</p>
-            <button (click)="agregar(p)" class="btn text-white w-100 fw-bold" style="background-color: #f39200;">Agregar</button>
+<div class="menu-app bg-light min-vh-100">
+  <nav class="category-bar shadow-sm bg-white sticky-top">
+    <div class="d-flex overflow-auto py-3 px-2 no-scrollbar gap-4 container">
+      @for (cat of categorias; track cat.id) {
+        <div class="nav-item text-center" 
+             [class.active]="categoriaActual() === cat.id"
+             (click)="cambiarCategoria(cat.id)">
+          <div class="icon-wrapper mb-1">
+            <img [src]="cat.icon" class="nav-img">
+          </div>
+          <span class="nav-text">{{ cat.nombre }}</span>
+          <div class="active-line"></div>
+        </div>
+      }
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="row g-3">
+      @for (p of productosFiltrados(); track p.nombre) {
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card h-100 border-0 shadow-sm rounded-4 product-card">
+            <div class="p-3 text-center img-box">
+              <img [src]="p.imagen" class="img-fluid main-img" [alt]="p.nombre">
+            </div>
+            <div class="card-body p-3 d-flex flex-column">
+              <h6 class="product-title fw-bold">{{ p.nombre }}</h6>
+              <div class="mt-auto">
+                <p class="price-tag mb-2">${{ p.precio.toFixed(2) }}</p>
+                <button (click)="agregar(p)" class="btn-campero w-100">AGREGAR</button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    }
-  </div>
-
-  <div class="mt-5 p-4 rounded shadow-sm" style="background-color: #f8f9fa; border-left: 5px solid #a4b01d;">
-    <h4 class="fw-bold mb-3">Reseñas de Campero Lovers 🧡</h4>
-    @for (r of resenas; track r.usuario) {
-      <div class="mb-3">
-        <span class="text-warning">⭐⭐⭐⭐⭐</span>
-        <p class="mb-0 fst-italic">"{{ r.comentario }}"</p>
-        <small class="fw-bold">- {{ r.usuario }}</small>
-      </div>
-    }
-  </div>
+      }
+    </div>
+  </main>
 </div>
