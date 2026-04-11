@@ -9,10 +9,10 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./menu.css']
 })
 export class MenuComponent {
-  // 1. Estado de la categoría seleccionada (Inicia en 'Promociones' como en la foto)
+  // Estado inicial en 'Promociones' como en la referencia
   categoriaActual = signal<string>('Promociones');
 
-  // 2. Categorías expandidas a 11 (Basado en image_fa1d14.png)
+  // Listado oficial de 11 categorías
   categorias = [
     { id: 'Promociones', nombre: 'Promociones', img: 'assets/individuales/Combo Campero.webp' },
     { id: 'Familiares', nombre: 'Familiares', img: 'assets/Familiares/Familiar 7 Presas.webp' },
@@ -27,23 +27,22 @@ export class MenuComponent {
     { id: 'Bebidas', nombre: 'Bebidas', img: 'assets/bebidas/Coca Cola 400 ml.webp' }
   ];
 
-  // 3. Base de datos de productos (Asegúrate de que 'categoria' coincida con el 'id' de arriba)
+  // Base de datos de productos sincronizada con las categorías
   allProducts = signal([
-    { nombre: 'Combo Súper Futbolero', precio: 14.99, imagen: 'assets/individuales/Combo Campero.webp', categoria: 'Promociones' },
-    { nombre: '7 Presas Solas', precio: 10.99, imagen: 'assets/Familiares/Familiar 7 Presas.webp', categoria: 'Familiares' },
-    { nombre: '11 Piezas Banquetes', precio: 15.50, imagen: 'assets/Familiares/11 Piezas.webp', categoria: 'Banquetes' },
-    { nombre: 'Combo Mr. Pollo', precio: 6.50, imagen: 'assets/individuales/Combo Mr Pollo.webp', categoria: 'Mixes' },
+    { nombre: 'Combo Campero', precio: 14.99, imagen: 'assets/individuales/Combo Campero.webp', categoria: 'Promociones' },
+    { nombre: 'Familiar 7 Presas', precio: 10.99, imagen: 'assets/Familiares/Familiar 7 Presas.webp', categoria: 'Familiares' },
+    { nombre: 'Banquete 11 Piezas', precio: 15.50, imagen: 'assets/Familiares/11 Piezas.webp', categoria: 'Banquetes' },
+    { nombre: '6 Alitas Solas', precio: 5.99, imagen: 'assets/SNACKS/6 Alitas Solas.webp', categoria: 'Snacks' },
     { nombre: 'Coca Cola 400 ml', precio: 1.50, imagen: 'assets/bebidas/Coca Cola 400 ml.webp', categoria: 'Bebidas' },
     { nombre: 'Choco Mojada', precio: 2.50, imagen: 'assets/postres/ChocoMojada.webp', categoria: 'Postres' },
-    { nombre: 'Papas Fritas Grandes', precio: 2.99, imagen: 'assets/SNACKS/Papas Fritas.webp', categoria: 'Extras' }
+    { nombre: 'Papas Fritas', precio: 2.25, imagen: 'assets/SNACKS/Papas Fritas.webp', categoria: 'Extras' }
   ]);
 
-  // 4. Filtrado automático reactivo
+  // Filtrado reactivo
   productosFiltrados = computed(() => 
     this.allProducts().filter(p => p.categoria === this.categoriaActual())
   );
 
-  // 5. Método para cambiar de categoría
   filtrar(id: string) {
     this.categoriaActual.set(id);
   }
