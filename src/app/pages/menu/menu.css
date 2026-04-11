@@ -1,59 +1,27 @@
-/* Bloqueo de tamaño para evitar choques entre iconos */
-.icon-box {
-    width: 45px !important;
-    height: 45px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    overflow: hidden !important;
+.cursor-pointer { cursor: pointer; }
+
+.item-cat {
+  border-bottom: 3px solid transparent;
+  padding-bottom: 5px;
+  transition: 0.3s;
+  opacity: 0.6;
 }
 
-.icon-box img {
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
+.item-cat.active {
+  border-bottom-color: #ff8200;
+  opacity: 1;
 }
 
-/* Tipografía y espaciado */
-.label-text {
-    font-size: 10px !important;
-    color: #6c757d !important;
-    letter-spacing: 0.5px !important;
-    line-height: 1.2 !important;
+.card-prod:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
 }
 
-/* Selección activa (Línea naranja Campero) */
-.category-btn {
-    cursor: pointer !important;
-    border-bottom: 3px solid transparent !important;
-    padding-bottom: 8px !important;
-    transition: all 0.2s ease !important;
+.ticket-container {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.category-btn.selected {
-    border-bottom-color: #ff8200 !important;
-}
-
-.category-btn.selected .label-text {
-    color: #000 !important;
-}
-
-/* Estilo de las tarjetas de productos */
-.product-img {
-    height: 150px !important;
-    object-fit: contain !important;
-}
-
-.transition-hover:hover {
-    transform: translateY(-8px);
-    transition: transform 0.3s ease;
-}
-
-/* Ocultar scrollbar pero permitir scroll lateral en móvil */
-.scrollbar-hidden::-webkit-scrollbar {
-    display: none;
-}
-.scrollbar-hidden {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
+.fw-black { font-weight: 900; }

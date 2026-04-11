@@ -1,4 +1,4 @@
-<div class="invoice-card">
+<div class="invoice-card" id="factura-digital">
   <div class="invoice-header">
     <div class="brand">
       <img src="assets/logo/Pollo_Campero_Logo-2024.webp" alt="Logo" class="invoice-logo">
@@ -51,6 +51,7 @@
 
   <div class="invoice-footer">
     <button (click)="limpiarCarrito()" class="btn-clear">Nueva Compra</button>
+    <button (click)="descargarPDF()" class="btn-download">Descargar PDF</button>
     <div class="barcode"></div>
     <p class="thanks">¡Vuelve pronto!</p>
   </div>

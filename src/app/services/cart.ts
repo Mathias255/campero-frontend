@@ -1,5 +1,6 @@
 import { Injectable, signal, computed } from '@angular/core';
 
+// Definimos la interfaz aquí mismo
 export interface Producto {
   nombre: string;
   precio: number;
@@ -7,27 +8,19 @@ export interface Producto {
   categoria: string;
 }
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class CartService {
-  // Cambiamos el nombre a 'items' para que coincida con el componente
+  // Inicializamos con el tipo Producto para matar el error 'unknown'
   public items = signal<Producto[]>([]);
 
-  // Creamos la señal 'total'
-  public total = computed(() => this.items().reduce((acc, p) => acc + p.precio, 0));
+  public subtotal = computed(() => this.items().reduce((acc, p) => acc + p.precio, 0));
+  public iva = computed(() => this.subtotal() * 0.15);
+  public total = computed(() => this.subtotal() + this.iva());
 
-  getCart() { return this.items; }
-
-  addToCart(product: Producto) {
-    this.items.update(prev => [...prev, product]);
+  addToCart(p: Producto) {
+    this.items.update(prev => [...prev, p]);
   }
 
-  removeItem(index: number) {
-    this.items.update(prev => prev.filter((_, i) => i !== index));
-  }
-
-  // Añadimos la función clearCart que faltaba
   clearCart() {
     this.items.set([]);
   }
