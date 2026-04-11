@@ -4,8 +4,7 @@ import { CartService, Producto } from '../../services/cart';
 @Component({
   selector: 'app-productos',
   standalone: true,
-  templateUrl: './productos.html',
-  styleUrls: ['./productos.css']
+  templateUrl: './productos.html'
 })
 export class ProductosComponent {
   private cartService = inject(CartService);
@@ -18,9 +17,8 @@ export class ProductosComponent {
   ];
 
   resenas = [
-    { usuario: 'Mateo S.', comentario: '¡El sabor de siempre! El PDF de la factura me sirvió mucho.', estrellas: 5 },
-    { usuario: 'Valeria R.', comentario: 'Los combos familiares son los mejores para los domingos.', estrellas: 5 },
-    { usuario: 'Lucas G.', comentario: 'Muy rápida la web y el proceso de compra.', estrellas: 4 }
+    { usuario: 'Mateo S.', comentario: '¡El mejor sabor! El nuevo diseño verde lima se ve genial.', estrellas: 5 },
+    { usuario: 'Valeria R.', comentario: 'Poder descargar mi factura en PDF es súper útil.', estrellas: 5 }
   ];
 
   agregar(p: Producto) {

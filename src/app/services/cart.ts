@@ -12,23 +12,18 @@ export interface Producto {
 export class CartService {
   private cartItems = signal<Producto[]>([]);
 
-  // Signals computados para reactividad instantánea
   countItems = computed(() => this.cartItems().length);
-  totalCompra = computed(() => this.cartItems().reduce((acc, p) => acc + p.precio, 0));
+  
+  // El subtotal es la suma simple de los productos
+  subtotal = computed(() => this.cartItems().reduce((acc, p) => acc + p.precio, 0));
+  
+  // Cálculo del IVA (15% en Ecuador)
+  iva = computed(() => this.subtotal() * 0.15);
+  
+  // Total final con impuestos
+  totalFinal = computed(() => this.subtotal() + this.iva());
 
-  getCart() {
-    return this.cartItems;
-  }
-
-  addToCart(product: Producto) {
-    this.cartItems.update(items => [...items, product]);
-  }
-
-  removeItem(index: number) {
-    this.cartItems.update(items => items.filter((_, i) => i !== index));
-  }
-
-  clearCart() {
-    this.cartItems.set([]);
-  }
+  getCart() { return this.cartItems; }
+  addToCart(product: Producto) { this.cartItems.update(items => [...items, product]); }
+  removeItem(index: number) { this.cartItems.update(items => items.filter((_, i) => i !== index)); }
 }
