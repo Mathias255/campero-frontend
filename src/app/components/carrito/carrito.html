@@ -1,58 +1,73 @@
-<div class="invoice-card" id="factura-digital">
-  <div class="invoice-header">
-    <div class="brand">
-      <img src="assets/logo/Pollo_Campero_Logo-2024.webp" alt="Logo" class="invoice-logo">
-      <div class="brand-details">
-        <h1>POLLO CAMPERO</h1>
-        <p>Sabor tierno, jugoso y crujiente</p>
+<div class="invoice-container-main">
+  <div class="invoice-card-digital" id="factura-digital">
+    
+    <div class="invoice-header-pro">
+      <div class="brand-section">
+        <img src="assets/logo/Pollo_Campero_Logo-2024.webp" alt="Logo" class="invoice-logo-img">
+        <div class="brand-text">
+          <h1>POLLO CAMPERO</h1>
+          <p>Sabor tierno, jugoso y crujiente</p>
+        </div>
+      </div>
+      <div class="invoice-meta-info">
+        <span class="ticket-badge">TICKET DIGITAL</span>
+        <span class="invoice-number">#{{ numFactura }}</span>
+        <span class="invoice-date">{{ fecha | date:'medium' }}</span>
       </div>
     </div>
-    <div class="invoice-meta">
-      <span class="invoice-number">Ticket #{{ numFactura }}</span>
-      <span class="invoice-date">{{ fecha | date:'short' }}</span>
-    </div>
-  </div>
 
-  <div class="invoice-body">
-    <table class="items-table">
-      <thead>
-        <tr>
-          <th>Descripción</th>
-          <th class="qty">Cant.</th>
-          <th class="price">Total</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of cartItems(); track item.nombre) {
+    <div class="invoice-body-pro">
+      <table class="invoice-table-items">
+        <thead>
           <tr>
-            <td>{{ item.nombre }}</td>
-            <td class="qty">1</td>
-            <td class="price">${{ item.precio.toFixed(2) }}</td>
+            <th>Descripción</th>
+            <th class="text-center">Cant.</th>
+            <th class="text-end">Total</th>
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (item of cartItems(); track item.nombre) {
+            <tr>
+              <td><span class="item-name">{{ item.nombre }}</span></td>
+              <td class="text-center">{{ item?.cantidad || 1 }}</td>
+              <td class="text-end fw-bold">
+                ${{ (item.precio * (item?.cantidad || 1)).toFixed(2) }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="invoice-summary-pro">
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span>${{ (total() / 1.15).toFixed(2) }}</span>
+      </div>
+      <div class="summary-line">
+        <span>IVA (15%)</span>
+        <span>${{ (total() - (total() / 1.15)).toFixed(2) }}</span>
+      </div>
+      <div class="total-highlight">
+        <span>TOTAL PAGADO</span>
+        <span class="total-price">${{ total().toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <div class="invoice-footer-pro">
+      <div class="barcode-area">
+        <div class="fake-barcode"></div>
+        <p class="thanks">¡Gracias por preferirnos!</p>
+      </div>
+    </div>
   </div>
 
-  <div class="invoice-summary">
-    <div class="summary-line">
-      <span>Subtotal</span>
-      <span>${{ (total() / 1.15).toFixed(2) }}</span>
-    </div>
-    <div class="summary-line">
-      <span>IVA (15%)</span>
-      <span>${{ (total() - (total() / 1.15)).toFixed(2) }}</span>
-    </div>
-    <div class="summary-line total-highlight">
-      <span>TOTAL PAGADO</span>
-      <span>${{ total().toFixed(2) }}</span>
-    </div>
-  </div>
-
-  <div class="invoice-footer">
-    <button (click)="limpiarCarrito()" class="btn-clear">Nueva Compra</button>
-    <button (click)="descargarPDF()" class="btn-download">Descargar PDF</button>
-    <div class="barcode"></div>
-    <p class="thanks">¡Vuelve pronto!</p>
+  <div class="action-buttons">
+    <button (click)="limpiarCarrito()" class="btn-new">
+      <i class="fas fa-plus"></i> Nueva Compra
+    </button>
+    <button (click)="descargarPDF()" class="btn-pdf">
+      <i class="fas fa-file-pdf"></i> Descargar Factura
+    </button>
   </div>
 </div>

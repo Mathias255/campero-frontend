@@ -6,10 +6,10 @@
     
     <div class="ms-auto d-flex align-items-center">
       <a class="nav-link px-3 text-white fw-bold" routerLink="/">Inicio</a>
-      <a class="nav-link px-3 text-white fw-bold" routerLink="/menu">Menú</a>
       
-      <button class="btn-cart-nav ms-3 d-flex align-items-center" routerLink="/carrito" 
-              style="background-color: #f39200 !important; color: white !important; border-radius: 25px !important; padding: 8px 20px !important; border: none !important; font-weight: bold !important;">
+      <a class="nav-link px-3 text-white fw-bold" routerLink="/productos">Menú</a>
+      
+      <button class="btn-cart-nav ms-3 d-flex align-items-center" routerLink="/carrito">
         <span class="me-2">🛒</span> 
         <span class="d-none d-md-inline">Mi Pedido</span>
         @if (cartCount() > 0) {

@@ -1,26 +1,73 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink],
+  imports: [], // Sin imports innecesarios para evitar warnings
   template: `
-    <div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
-      <div class="text-center p-5 shadow-lg rounded-5 bg-white border-top border-warning border-5">
-        <img src="assets/logo/PolloCampero_Logo.png" alt="Logo Campero" class="img-fluid mb-4" style="max-width: 280px;">
-        <h1 class="fw-bold">¡El sabor que nos une! 🍗</h1>
-        <button routerLink="/menu" class="btn-campero-lg mt-4">VER EL MENÚ</button>
-      </div>
-    </div>
+    <main class="home-wrapper">
+      <section class="hero-section">
+        <div class="container">
+          <div class="row align-items-center min-vh-100 py-5">
+            
+            <div class="col-lg-6 text-center text-lg-start hero-content order-2 order-lg-1">
+              <span class="badge-promo">¡Bienvenido a la Familia!</span>
+              <h1 class="hero-title fw-bold mt-3 text-dark">
+                El sabor que <br> <span class="text-campero">nos une</span> 🍗
+              </h1>
+              <p class="hero-description text-secondary mb-4">
+                Disfruta del pollo más tierno, jugoso y crujiente de Ecuador. 
+                Pide ahora y siente el sabor único de Campero en tu mesa.
+              </p>
+              
+              <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+                <button (click)="irAlMenu()" class="btn-campero-lg">
+                  VER EL MENÚ
+                </button>
+                
+                <a href="https://www.tiktok.com/@pollocampero" target="_blank" 
+                   class="btn-outline-custom text-decoration-none d-flex align-items-center justify-content-center">
+                  CONÓCENOS
+                </a>
+              </div>
+            </div>
+
+            <div class="col-lg-6 text-center order-1 order-lg-2 mb-5 mb-lg-0">
+              <div class="hero-image-container">
+                <div class="bg-glow"></div>
+                <img src="assets/logo/combo.webp" alt="Combo Campero" class="img-fluid main-img">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
   `,
   styles: [`
-    .btn-campero-lg {
-      background: linear-gradient(135deg, #f39200 0%, #ffb347 100%);
-      color: white; border: none; border-radius: 50px;
-      padding: 15px 45px; font-weight: bold; cursor: pointer; transition: 0.3s;
+    .home-wrapper { overflow-x: hidden; background: #ffffff; }
+    .hero-section { min-height: 100vh; display: flex; align-items: center; background: white; }
+    .hero-title { font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.1; font-weight: 800; }
+    .text-campero { color: #ffb300; text-shadow: 2px 2px 0px #d32f2f; }
+    .badge-promo { background: #d32f2f; color: white; padding: 8px 20px; border-radius: 50px; font-weight: 800; display: inline-block; }
+    .btn-campero-lg { 
+      background: #ff6f00; color: white; border: none; padding: 16px 35px; 
+      border-radius: 12px; font-weight: bold; cursor: pointer; transition: 0.3s;
     }
-    .btn-campero-lg:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(243, 146, 0, 0.4); }
+    .btn-campero-lg:hover { background: #e65100; transform: translateY(-3px); }
+    .btn-outline-custom { 
+      border: 2px solid #d32f2f; color: #d32f2f; padding: 16px 35px; 
+      border-radius: 12px; font-weight: bold;
+    }
+    .main-img { max-width: 100%; height: auto; animation: float 4s infinite ease-in-out; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
   `]
 })
-export class HomeComponent {}
+export class HomeComponent {
+  private router = inject(Router);
+
+  irAlMenu() {
+    this.router.navigate(['/productos']);
+  }
+}

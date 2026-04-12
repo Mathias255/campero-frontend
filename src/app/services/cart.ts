@@ -6,6 +6,7 @@ export interface Producto {
   precio: number;
   imagen: string;
   categoria: string;
+  cantidad?: number; //
 }
 
 @Injectable({ providedIn: 'root' })

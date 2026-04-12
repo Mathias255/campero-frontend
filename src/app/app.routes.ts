@@ -4,7 +4,8 @@ import { ProductosComponent } from './components/productos/productos';
 import { CarritoComponent } from './components/carrito/carrito';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent },
-  { path: 'menu', component: ProductosComponent },
-  { path: 'carrito', component: CarritoComponent } // Esta línea activa la página
+  { path: '', component: HomeComponent }, // Ruta raíz
+  { path: 'productos', component: ProductosComponent }, // Ruta del menú
+  { path: 'carrito', component: CarritoComponent },
+  { path: '**', redirectTo: '' } // Redirección de seguridad
 ];
