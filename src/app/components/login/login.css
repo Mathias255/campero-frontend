@@ -1,0 +1,64 @@
+.login-page {
+  /* Usamos min-height: 100vh para que ocupe todo el alto de la pantalla */
+  /* El flex centrará la tarjeta tanto vertical como horizontalmente */
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  background-color: #f8f9fa;
+  
+  /* Agregamos un padding considerable arriba y abajo para que nunca se pegue */
+  /* al navbar ni al footer, incluso en pantallas pequeñas */
+  padding: 80px 20px; 
+  min-height: 100vh;
+}
+
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  /* Borde superior decorativo con el verde Campero */
+  border-top: 10px solid #a4b01d;
+}
+
+.form-logo {
+  height: 80px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Botón Iniciar Sesión (Verde Campero) */
+.btn-campero-green {
+  background-color: #a4b01d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-campero-green:hover {
+  background-color: #8c9619;
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* Botón Registrar (Rojo institucional) */
+.btn-outline-danger {
+  border: 2px solid #d32f2f;
+  color: #d32f2f;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.form-control:focus {
+  border-color: #a4b01d;
+  box-shadow: 0 0 0 0.25rem rgba(164, 176, 29, 0.25);
+}

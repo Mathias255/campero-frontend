@@ -1,17 +1,18 @@
-import { Component, inject, computed } from '@angular/core'; // Importamos computed
+import { Component, inject, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CartService } from '../../services/cart';
+import { CartService } from '../../services/cart'; 
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
   imports: [RouterLink],
-  templateUrl: './navbar.html',
+  // CORRECCIÓN: Debe apuntar a navbar.html, NO a carrito.html
+  templateUrl: './navbar.html', 
   styleUrl: './navbar.css'
 })
+// CORRECCIÓN: Asegúrate de que diga 'export class'
 export class NavbarComponent {
   private cartService = inject(CartService);
 
-  // Usamos 'computed' para contar los elementos de la señal 'items' en tiempo real
   cartCount = computed(() => this.cartService.items().length);
 }

@@ -13,7 +13,6 @@
       "sourceRoot": "src",
       "prefix": "app",
       "architect": {
-
         "build": {
           "builder": "@angular/build:application",
           "options": {
@@ -23,9 +22,7 @@
             "ssr": {
               "entry": "src/server.ts"
             },
-
             "tsConfig": "tsconfig.app.json",
-
             "assets": [
               "src/favicon.ico",
               "src/assets",
@@ -35,7 +32,6 @@
                 "output": "/"
               }
             ],
-
             "styles": [
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.css"
@@ -44,12 +40,10 @@
               "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
             ]
           },
-
           "configurations": {
             "production": {
               "optimization": true,
               "outputHashing": "all",
-
               "budgets": [
                 {
                   "type": "initial",
@@ -63,17 +57,14 @@
                 }
               ]
             },
-
             "development": {
               "optimization": false,
               "sourceMap": true,
               "extractLicenses": false
             }
           },
-
           "defaultConfiguration": "production"
         },
-
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
@@ -86,17 +77,19 @@
           },
           "defaultConfiguration": "development"
         },
-
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
             "styles": [
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.css"
-            ]
+            ],
+            "scripts": [
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+            ],
+            "tsConfig": "tsconfig.spec.json"
           }
         }
-
       }
     }
   }

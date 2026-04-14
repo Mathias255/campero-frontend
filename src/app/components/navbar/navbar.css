@@ -1,24 +1,33 @@
 .btn-cart-nav {
-    background-color: #f39200; /* Naranja Campero */
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: 8px 18px;
-    font-weight: 700;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  background-color: #ff8200; /* Naranja Campero */
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
 }
 
 .btn-cart-nav:hover {
-    background-color: #d68100;
-    transform: translateY(-2px);
+  transform: scale(1.05);
+  background-color: #e67600;
 }
 
-.badge {
-    font-size: 0.75rem;
-    padding: 0.4em 0.6em;
+.login-access {
+  cursor: pointer;
+  text-decoration: none;
+  padding: 8px 10px;
+  transition: opacity 0.3s ease;
 }
 
-.nav-link:hover {
-    color: #f39200 !important;
+.login-access:hover {
+  opacity: 0.8;
+}
+
+/* Opcional: un divisor sutil entre carrito y login */
+.login-access {
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  margin-left: 5px;
+  padding-left: 15px;
 }

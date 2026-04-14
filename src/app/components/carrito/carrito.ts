@@ -3,56 +3,44 @@ import { CommonModule } from '@angular/common';
 import { CartService } from '../../services/cart'; 
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
-import { RouterLink } from '@angular/router';
+// Quitamos RouterLink de aquí si no lo usas en el HTML para evitar el Warning
 
 @Component({
   selector: 'app-carrito',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule], 
   templateUrl: './carrito.html',
   styleUrls: ['./carrito.css']
 })
 export class CarritoComponent {
   private cartService = inject(CartService);
 
-  // Mantenemos las referencias al servicio
   cartItems = this.cartService.items;
   total = this.cartService.total;
+  subtotal = this.cartService.subtotal;
+  iva = this.cartService.iva;
   
   numFactura = Math.floor(Math.random() * 9000) + 1000;
   fecha = new Date();
 
   async descargarPDF() {
     const DATA = document.getElementById('factura-digital');
-    
     if (DATA) {
       try {
-        // Configuramos html2canvas para una captura limpia
-        const canvas = await html2canvas(DATA, { 
-          scale: 3, // Aumentamos escala para mejor resolución en el PDF
-          useCORS: true,
-          logging: false,
-          backgroundColor: '#ffffff' // Asegura fondo blanco
-        });
-
+        const canvas = await html2canvas(DATA, { scale: 3, useCORS: true });
         const imgWidth = 190;
         const imgHeight = (canvas.height * imgWidth) / canvas.width;
-        const contentDataURL = canvas.toDataURL('image/png');
-        
         const pdf = new jsPDF('p', 'mm', 'a4');
-        const position = 10; // Margen superior
-
-        pdf.addImage(contentDataURL, 'PNG', 10, position, imgWidth, imgHeight);
+        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 10, 10, imgWidth, imgHeight);
         pdf.save(`Factura_Campero_${this.numFactura}.pdf`);
       } catch (error) {
-        console.error('Error al generar el PDF:', error);
+        console.error('Error:', error);
       }
     }
   }
 
   limpiarCarrito() {
-    // Es buena práctica pedir confirmación antes de vaciar
-    if (confirm('¿Deseas limpiar el carrito y realizar una nueva compra?')) {
+    if (confirm('¿Deseas limpiar el carrito?')) {
       this.cartService.clearCart();
     }
   }
