@@ -1,17 +1,87 @@
+<!-- ============================================================
+     BARRA DE NAVEGACIÓN DE CATEGORÍAS (FILTRO DE PRODUCTOS)
+     ============================================================
+     Este componente muestra las categorías de productos en una barra
+     horizontal con scroll, permitiendo filtrar productos por categoría
+-->
+
+<!-- 
+  CONTENEDOR PRINCIPAL DE LA BARRA DE CATEGORÍAS
+  CLASES:
+  - "container-fluid": Contenedor de ancho completo (ocupa todo el ancho)
+  - "bg-white": Fondo blanco
+  - "border-bottom": Borde inferior
+  - "shadow-sm": Sombra pequeña de Bootstrap
+  Uso: Crea una barra fija que se extiende por todo el ancho de la pantalla
+-->
 <nav class="container-fluid bg-white border-bottom shadow-sm">
+  
+  <!-- 
+    CONTENEDOR INTERNO (centra el contenido en pantallas grandes)
+    - "container": Contenedor responsivo de Bootstrap (márgenes laterales automáticos)
+    - Esto limita el ancho del contenido en pantallas grandes (como un wrapper centrado)
+  -->
   <div class="container">
+    
+    <!-- 
+      CONTENEDOR FLEXIBLE PARA LAS CATEGORÍAS (scroll horizontal)
+      CLASES:
+      - "d-flex": Display flex (distribución horizontal)
+      - "align-items-flex-end": Alinea los elementos al final (parte inferior)
+      - "py-3": Padding vertical de 1rem (16px) arriba y abajo
+      - "overflow-auto": Scroll automático si el contenido desborda horizontalmente
+      - "scrollbar-hidden": Clase personalizada que oculta la barra de scroll
+      
+      ESTILO INLINE:
+      - style="gap: 10px;" → Espacio de 10px entre cada categoría
+    -->
     <div class="d-flex align-items-flex-end py-3 overflow-auto scrollbar-hidden"
          style="gap: 10px;">
       
+      <!-- 
+        BUCLE DE CATEGORÍAS (Angular @for)
+        Itera sobre el array 'categorias' del componente
+        track: Optimiza el renderizado usando el id único de cada categoría
+      -->
       @for (cat of categorias; track cat.id) {
+        
+        <!-- 
+          BOTÓN / ITEM DE CATEGORÍA
+          CLASES:
+          - "category-btn": Clase personalizada (estilos del botón)
+          - "flex-shrink-0": Evita que el elemento se encoja (mantiene su tamaño)
+          
+          VINCULACIONES ANGULAR:
+          - [class.selected]: Aplica la clase 'selected' cuando la categoría actual coincide
+          - (click): Evento click que ejecuta el método filtrar() con el id de la categoría
+        -->
         <div class="category-btn flex-shrink-0"
              [class.selected]="categoriaActual() === cat.id"
              (click)="filtrar(cat.id)">
           
+          <!-- 
+            CONTENEDOR DEL ÍCONO
+            - "icon-box": Clase personalizada que envuelve la imagen del ícono
+          -->
           <div class="icon-box">
+            <!-- 
+              IMAGEN DEL ÍCONO DE CATEGORÍA
+              - [src]: Binding dinámico a la propiedad 'img' de la categoría
+              - [alt]: Binding dinámico al nombre de la categoría (accesibilidad)
+            -->
             <img [src]="cat.img" [alt]="cat.nombre">
           </div>
           
+          <!-- 
+            TEXTO DE LA CATEGORÍA
+            CLASES:
+            - "label-text": Clase personalizada para estilos del texto
+            - "text-uppercase": Bootstrap - texto en MAYÚSCULAS
+            - "fw-bold": Bootstrap - texto en negrita
+            
+            INTERPOLACIÓN:
+            - {{ cat.nombre }}: Muestra el nombre de la categoría
+          -->
           <span class="label-text text-uppercase fw-bold">
             {{ cat.nombre }}
           </span>

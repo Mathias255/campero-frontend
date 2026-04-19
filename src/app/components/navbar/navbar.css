@@ -1,33 +1,81 @@
+/* ============================================================
+   ESTILOS PARA EL BOTÓN DEL CARRITO EN LA BARRA DE NAVEGACIÓN
+   ============================================================ */
+
+/* 
+  CLASE: .btn-cart-nav
+  Propósito: Botón que muestra el carrito de compras en el navbar
+  Uso: Generalmente ubicado junto al ícono o texto del carrito
+*/
 .btn-cart-nav {
-  background-color: #ff8200; /* Naranja Campero */
-  color: white;
-  border: none;
-  padding: 8px 20px;
-  border-radius: 25px;
-  font-weight: bold;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  transition: transform 0.2s ease;
+  background-color: #ff8200; /* Naranja Campero - Color corporativo de Pollo Campero */
+  color: white;              /* Texto en color blanco para contraste */
+  border: none;              /* Sin borde (estilo plano) */
+  padding: 8px 20px;         /* Espaciado interno: 8px arriba/abajo, 20px izquierda/derecha */
+  border-radius: 25px;       /* Bordes redondeados (efecto de píldora) */
+  font-weight: bold;         /* Texto en negrita para mayor visibilidad */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra sutil: 
+                                            - 0px horizontal
+                                            - 4px vertical
+                                            - 6px de difuminado
+                                            - Negro con 10% opacidad */
+  transition: transform 0.2s ease; /* Animación suave al hacer hover: 
+                                      - transform: propiedad a animar
+                                      - 0.2s: duración
+                                      - ease: aceleración gradual */
 }
 
+/* 
+  ESTADO HOVER (cuando el mouse pasa por encima)
+  Efecto visual para indicar interactividad
+*/
 .btn-cart-nav:hover {
-  transform: scale(1.05);
-  background-color: #e67600;
+  transform: scale(1.05);        /* Aumenta el tamaño del botón en un 5% */
+  background-color: #e67600;     /* Naranja más oscuro (variación del color original) */
 }
 
+/* ============================================================
+   ESTILOS PARA EL ENLACE DE ACCESO (LOGIN)
+   ============================================================ */
+
+/* 
+  CLASE: .login-access
+  Propósito: Enlace o botón que lleva a la página de inicio de sesión
+  Ubicación: Generalmente en el navbar, junto al botón del carrito
+*/
 .login-access {
-  cursor: pointer;
-  text-decoration: none;
-  padding: 8px 10px;
-  transition: opacity 0.3s ease;
+  cursor: pointer;               /* Cambia el cursor a "mano" al pasar sobre el elemento */
+  text-decoration: none;        /* Elimina el subrayado típico de los enlaces */
+  padding: 8px 10px;            /* Espaciado interno: 8px arriba/abajo, 10px izquierda/derecha */
+  transition: opacity 0.3s ease; /* Animación suave: 
+                                     - opacity: propiedad a animar
+                                     - 0.3s: duración
+                                     - ease: aceleración gradual */
 }
 
+/* 
+  ESTADO HOVER para el enlace de login
+  Reduce la opacidad para crear un efecto de "desvanecimiento" al pasar el mouse
+*/
 .login-access:hover {
-  opacity: 0.8;
+  opacity: 0.8;                  /* Reduce opacidad al 80% (se ve ligeramente transparente) */
 }
 
-/* Opcional: un divisor sutil entre carrito y login */
+/* ============================================================
+   DIVISOR SUTIL ENTRE EL CARRITO Y EL LOGIN
+   ============================================================ */
+/* 
+  OBSERVACIÓN: Este bloque aplica SOBREESCRITURA a la clase .login-access
+  que ya fue definida anteriormente. Los estilos se acumulan (no reemplazan).
+  
+  Propósito: Agregar un borde vertical izquierdo para separar visualmente
+  el botón del carrito del enlace de login.
+*/
 .login-access {
-  border-left: 1px solid rgba(255, 255, 255, 0.3);
-  margin-left: 5px;
-  padding-left: 15px;
+  border-left: 1px solid rgba(255, 255, 255, 0.3); /* Borde izquierdo:
+                                                      - 1px de grosor
+                                                      - línea sólida
+                                                      - color blanco con 30% opacidad */
+  margin-left: 5px;           /* Margen izquierdo de 5px (separación del elemento anterior) */
+  padding-left: 15px;         /* Padding izquierdo de 15px (espacio interno antes del texto) */
 }

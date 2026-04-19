@@ -1,117 +1,215 @@
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+/* ============================================================
+   UTILITARIOS GENERALES
+   ============================================================ */
 
+/* 
+  CLASE: .no-scrollbar
+  Propósito: Oculta las barras de desplazamiento (scrollbars) en todos los navegadores
+  Uso típico: Contenedores con overflow que deben verse "limpios" (ej: carruseles, menús horizontales)
+*/
+.no-scrollbar::-webkit-scrollbar { 
+  display: none;  /* Chrome, Safari, Edge: Oculta la scrollbar */
+}
+.no-scrollbar { 
+  -ms-overflow-style: none;  /* Internet Explorer 10+ / Edge: Oculta scrollbar */
+  scrollbar-width: none;     /* Firefox: Oculta scrollbar (valor 'none' la hace invisible) */
+}
+
+/* 
+  CLASE: .menu-app
+  Propósito: Fondo de toda la sección del menú de productos
+  Color: #f8f9fa (gris muy claro, casi blanco - color estándar de Bootstrap)
+*/
 .menu-app { background-color: #f8f9fa; }
 
-/* Navegación de Categorías */
+/* ============================================================
+   NAVEGACIÓN DE CATEGORÍAS (BARRA HORIZONTAL DE CATEGORÍAS)
+   ============================================================ */
+
+/* 
+  CLASE: .category-bar
+  Propósito: Barra horizontal que contiene las categorías de productos
+  Estilos: Fondo blanco, borde inferior gris claro, capa por encima del contenido (z-index)
+*/
 .category-bar {
-  background: white;
-  border-bottom: 1px solid #eee;
-  z-index: 1020;
+  background: white;                 /* Fondo blanco puro */
+  border-bottom: 1px solid #eee;    /* Borde inferior gris muy claro (separador sutil) */
+  z-index: 1020;                    /* Valor alto para estar por encima del contenido (navbar típicamente 1030) */
 }
 
+/* 
+  CLASE: .nav-item
+  Propósito: Cada ítem/categoría individual dentro de la barra de navegación
+  Comportamiento: Clickable, con animaciones y disposición vertical (icono + texto)
+*/
 .nav-item {
-  min-width: 100px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  position: relative;
-  padding: 15px 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  min-width: 100px;                 /* Ancho mínimo de 100px para consistencia */
+  cursor: pointer;                  /* Cambia el cursor a "mano" (indica clickeable) */
+  transition: all 0.2s ease;        /* Animación suave para cualquier cambio de propiedad */
+  position: relative;               /* Posicionamiento relativo para el subrayado (active-line) */
+  padding: 15px 5px;                /* Espaciado: 15px arriba/abajo, 5px izquierda/derecha */
+  display: flex;                    /* Flexbox para alinear contenido */
+  flex-direction: column;           /* Dirección vertical (icono arriba, texto abajo) */
+  align-items: center;              /* Centra horizontalmente */
+  justify-content: center;          /* Centra verticalmente */
 }
 
+/* 
+  CLASE: .icon-wrapper
+  Propósito: Contenedor cuadrado que envuelve el ícono/logo de la categoría
+  Tamaño fijo para mantener consistencia visual
+*/
 .icon-wrapper {
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
-  margin-bottom: 8px;
-  overflow: hidden;
+  width: 60px;                      /* Ancho fijo de 60px */
+  height: 60px;                     /* Alto fijo de 60px */
+  display: flex;                    /* Flexbox para centrar la imagen interna */
+  align-items: center;              /* Centrado vertical */
+  justify-content: center;          /* Centrado horizontal */
+  transition: transform 0.2s ease;  /* Animación suave para escala al hacer hover/active */
+  margin-bottom: 8px;               /* Espacio debajo del ícono (separación del texto) */
+  overflow: hidden;                 /* Oculta cualquier desbordamiento de la imagen */
 }
 
+/* 
+  CLASE: .nav-img
+  Propósito: Imagen/ícono dentro de cada categoría
+  Se ajusta al contenedor sin deformarse
+*/
 .nav-img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  max-width: 100%;                  /* Ancho máximo del contenedor padre */
+  max-height: 100%;                 /* Alto máximo del contenedor padre */
+  object-fit: contain;              /* La imagen se ajusta completamente sin recortes */
 }
 
+/* 
+  CLASE: .nav-text
+  Propósito: Texto de la categoría (ej: "Pollo", "Bebidas", "Postres")
+*/
 .nav-text {
-  font-size: 11px;
-  font-weight: 700;
-  color: #666;
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
+  font-size: 11px;                  /* Texto pequeño para categorías */
+  font-weight: 700;                 /* Negrita (700 = bold) */
+  color: #666;                      /* Gris medio (no tan oscuro) */
+  text-transform: uppercase;        /* Todo el texto en MAYÚSCULAS */
+  text-align: center;               /* Centrado horizontal */
+  white-space: nowrap;              /* Evita que el texto se rompa en múltiples líneas */
 }
 
-.active .nav-text { color: #333; }
-.active .icon-wrapper { transform: scale(1.15); }
+/* 
+  ESTADO ACTIVO: Categoría seleccionada actualmente
+  Cambia el color del texto y escala el ícono
+*/
+.active .nav-text { color: #333; }  /* Texto más oscuro (casi negro) para la categoría activa */
+.active .icon-wrapper { transform: scale(1.15); }  /* Aumenta el ícono un 15% */
 
+/* 
+  CLASE: .active-line
+  Propósito: Línea de subrayado que aparece debajo de la categoría activa
+  Efecto: Barra naranja que se expande horizontalmente
+*/
 .active-line {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 4px;
-  background: #f39200;
-  width: 0;
-  transition: width 0.3s ease;
-  border-radius: 2px 2px 0 0;
+  position: absolute;               /* Posicionamiento absoluto respecto al .nav-item relativo */
+  bottom: 0;                        /* Pegado al borde inferior del nav-item */
+  left: 50%;                        /* Comienza en el centro horizontal */
+  transform: translateX(-50%);      /* Corrige el centrado (mitad de su propio ancho) */
+  height: 4px;                      /* Grosor de la línea: 4 píxeles */
+  background: #f39200;              /* Color naranja (marca Campero) */
+  width: 0;                         /* Ancho inicial 0 (invisible) */
+  transition: width 0.3s ease;      /* Animación suave al expandirse */
+  border-radius: 2px 2px 0 0;       /* Bordes redondeados solo arriba (esquinas superiores) */
 }
 
+/* 
+  Cuando el ítem está activo, la línea se expande al 70% del ancho del nav-item
+*/
 .active .active-line { width: 70%; }
 
-/* Tarjetas de Productos */
+/* ============================================================
+   TARJETAS DE PRODUCTOS (PRODUCT CARDS)
+   ============================================================ */
+
+/* 
+  CLASE: .product-card
+  Propósito: Tarjeta individual que muestra un producto (imagen, nombre, precio, botón)
+  Estilo: Moderno, con bordes redondeados y sombra suave
+*/
 .product-card {
-  transition: all 0.3s ease;
-  border: none;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;        /* Animación suave para hover */
+  border: none;                     /* Sin borde (se usa sombra en su lugar) */
+  background: white;                /* Fondo blanco */
+  border-radius: 16px;              /* Bordes muy redondeados (16px) */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Sombra sutil: 
+                                               - 0px horizontal
+                                               - 4px vertical
+                                               - 12px difuminado
+                                               - negro 5% opacidad */
 }
 
+/* 
+  ESTADO HOVER: Efecto al pasar el mouse sobre la tarjeta
+  La tarjeta se levanta y aumenta la sombra
+*/
 .product-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+  transform: translateY(-8px);      /* Se desplaza 8px hacia arriba */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important; /* Sombra más grande y notoria */
 }
 
+/* 
+  CLASE: .img-box
+  Propósito: Contenedor cuadrado para la imagen del producto
+  Altura fija para mantener consistencia entre tarjetas
+*/
 .img-box {
-  height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
+  height: 160px;                    /* Altura fija de 160px */
+  display: flex;                    /* Flexbox para centrar la imagen */
+  align-items: center;              /* Centrado vertical */
+  justify-content: center;          /* Centrado horizontal */
+  padding: 15px;                    /* Espaciado interno de 15px alrededor de la imagen */
 }
 
+/* 
+  CLASE: .main-img
+  Propósito: Imagen principal del producto dentro de la tarjeta
+*/
 .main-img {
-  max-height: 130px;
-  object-fit: contain;
+  max-height: 130px;                /* Altura máxima de 130px (deja 30px de padding) */
+  object-fit: contain;              /* Imagen se ajusta completamente sin recortes */
 }
 
+/* 
+  CLASE: .product-title
+  Propósito: Nombre del producto
+  Altura fija para alinear todas las tarjetas incluso si los títulos tienen diferente longitud
+*/
 .product-title {
-  font-size: 0.95rem;
-  color: #333;
-  height: 2.8rem;
-  overflow: hidden;
-  line-height: 1.4;
+  font-size: 0.95rem;               /* Tamaño de fuente ligeramente pequeño */
+  color: #333;                      /* Color gris oscuro */
+  height: 2.8rem;                   /* Altura fija (~2 líneas de texto) */
+  overflow: hidden;                 /* Oculta el texto que desborda */
+  line-height: 1.4;                 /* Espaciado entre líneas (1.4 veces el tamaño de fuente) */
 }
 
+/* 
+  CLASE: .price-tag
+  Propósito: Precio del producto
+  Destacado visualmente con negrita y tamaño grande
+*/
 .price-tag {
-  color: #333;
-  font-weight: 800;
-  font-size: 1.25rem;
+  color: #333;                      /* Color gris oscuro */
+  font-weight: 800;                 /* Negrita extrema (800 = bold) */
+  font-size: 1.25rem;               /* Tamaño grande (equivalente a 20px si root=16px) */
 }
 
+/* 
+  CLASE: .btn-campero
+  Propósito: Botón principal de acción (generalmente "Agregar al carrito" o "Comprar")
+  Estilo: Naranja corporativo de Pollo Campero
+*/
 .btn-campero {
-  background: #f39200;
-  color: white;
-  border: none;
-  border-radius: 25px;
-  padding: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
+  background: #f39200;              /* Naranja Campero (color característico) */
+  color: white;                     /* Texto blanco para contraste */
+  border: none;                     /* Sin borde */
+  border-radius: 25px;              /* Bordes redondeados (efecto píldora) */
+  padding: 10px;                    /* Espaciado interno uniforme de 10px */
+  font-weight: 800;                 /* Negrita extrema */
+  text-transform: uppercase;        /* Texto en MAYÚSCULAS */
 }

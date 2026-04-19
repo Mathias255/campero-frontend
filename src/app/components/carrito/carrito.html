@@ -1,22 +1,38 @@
+<!-- Contenedor principal que agrupa toda la factura digital y los botones de acción -->
 <div class="invoice-container-main">
+  
+  <!-- Tarjeta principal que representa la factura digital, con un ID para referencia en JavaScript/TypeScript -->
   <div class="invoice-card-digital" id="factura-digital">
     
+    <!-- Encabezado profesional de la factura -->
     <div class="invoice-header-pro">
+      
+      <!-- Sección de la marca: logo y texto de la empresa -->
       <div class="brand-section">
+        <!-- Logo de Pollo Campero en formato WebP (optimizado para web) -->
         <img src="assets/logo/Pollo_Campero_Logo-2024.webp" alt="Logo" class="invoice-logo-img">
+        
+        <!-- Texto de la marca: nombre y eslogan -->
         <div class="brand-text">
           <h1>POLLO CAMPERO</h1>
           <p>Sabor tierno, jugoso y crujiente</p>
         </div>
       </div>
+      
+      <!-- Metadatos de la factura: tipo, número y fecha -->
       <div class="invoice-meta-info">
         <span class="ticket-badge">TICKET DIGITAL</span>
+        <!-- Número de factura, vinculado a una variable Angular llamada numFactura -->
         <span class="invoice-number">#{{ numFactura }}</span>
+        <!-- Fecha formateada usando pipe 'date' de Angular con formato 'medium' -->
         <span class="invoice-date">{{ fecha | date:'medium' }}</span>
       </div>
     </div>
 
+    <!-- Cuerpo de la factura: contiene la tabla de productos -->
     <div class="invoice-body-pro">
+      
+      <!-- Tabla de ítems comprados -->
       <table class="invoice-table-items">
         <thead>
           <tr>
@@ -26,10 +42,14 @@
           </tr>
         </thead>
         <tbody>
+          <!-- Bucle for de Angular que recorre los elementos del carrito (cartItems) -->
           @for (item of cartItems(); track item.nombre) {
             <tr>
+              <!-- Nombre del producto -->
               <td><span class="item-name">{{ item.nombre }}</span></td>
+              <!-- Cantidad, con valor por defecto 1 si no existe -->
               <td class="text-center">{{ item?.cantidad || 1 }}</td>
+              <!-- Precio total del producto (precio unitario * cantidad), formateado a 2 decimales -->
               <td class="text-end fw-bold">
                 ${{ (item.precio * (item?.cantidad || 1)).toFixed(2) }}
               </td>
@@ -39,33 +59,47 @@
       </table>
     </div>
 
+    <!-- Resumen financiero de la factura: subtotal, IVA y total pagado -->
     <div class="invoice-summary-pro">
+      
+      <!-- Subtotal (sin IVA), calculado como total / 1.15 -->
       <div class="summary-line">
         <span>Subtotal</span>
         <span>${{ (total() / 1.15).toFixed(2) }}</span>
       </div>
+      
+      <!-- IVA (15%) calculado como la diferencia entre total y subtotal -->
       <div class="summary-line">
         <span>IVA (15%)</span>
         <span>${{ (total() - (total() / 1.15)).toFixed(2) }}</span>
       </div>
+      
+      <!-- Total pagado, destacado visualmente -->
       <div class="total-highlight">
         <span>TOTAL PAGADO</span>
         <span class="total-price">${{ total().toFixed(2) }}</span>
       </div>
     </div>
 
+    <!-- Pie de página de la factura: código de barras simulado y mensaje de agradecimiento -->
     <div class="invoice-footer-pro">
       <div class="barcode-area">
+        <!-- Elemento visual que simula un código de barras (con CSS) -->
         <div class="fake-barcode"></div>
         <p class="thanks">¡Gracias por preferirnos!</p>
       </div>
     </div>
   </div>
 
+  <!-- Botones de acción fuera de la tarjeta de factura -->
   <div class="action-buttons">
+    
+    <!-- Botón para iniciar una nueva compra (limpia el carrito) -->
     <button (click)="limpiarCarrito()" class="btn-new">
       <i class="fas fa-plus"></i> Nueva Compra
     </button>
+    
+    <!-- Botón para descargar la factura como PDF -->
     <button (click)="descargarPDF()" class="btn-pdf">
       <i class="fas fa-file-pdf"></i> Descargar Factura
     </button>

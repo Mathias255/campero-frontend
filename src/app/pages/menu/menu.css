@@ -1,27 +1,95 @@
+/* ============================================================
+   UTILITARIOS GENERALES
+   ============================================================ */
+
+/* 
+  CLASE: .cursor-pointer
+  Propósito: Cambia el cursor a "mano" (pointer) al pasar sobre un elemento
+  Uso: Indicar que un elemento es clickeable (divs, spans, etc. que no son botones/enlaces)
+  Ejemplo: Elementos de categoría, tarjetas clickeables
+*/
 .cursor-pointer { cursor: pointer; }
 
+/* ============================================================
+   ESTILOS PARA ELEMENTOS DE CATEGORÍA
+   ============================================================ */
+
+/* 
+  CLASE: .item-cat
+  Propósito: Estilos base para cada ítem de categoría (en navegación de categorías)
+  Uso: Elementos que representan categorías de productos (ej: "Promos", "Familia", "Bebidas")
+  Comportamiento: 
+    - Tienen un borde inferior transparente (visible solo cuando está activo)
+    - Tienen espaciado inferior de 5px
+    - Opacidad reducida al 60% cuando NO están activos (para diferenciar)
+*/
 .item-cat {
-  border-bottom: 3px solid transparent;
-  padding-bottom: 5px;
-  transition: 0.3s;
-  opacity: 0.6;
+  border-bottom: 3px solid transparent;  /* Borde inferior invisible (reserva espacio de 3px) */
+  padding-bottom: 5px;                   /* Espaciado inferior interno de 5px */
+  transition: 0.3s;                      /* Transición suave de 0.3 segundos para cualquier cambio */
+  opacity: 0.6;                          /* Opacidad reducida al 60% (efecto visual de "inactivo") */
 }
 
+/* 
+  CLASE: .item-cat.active (ESTADO ACTIVO)
+  Propósito: Estilos cuando la categoría está seleccionada actualmente
+  Uso: Se añade dinámicamente (ej: [class.active] en Angular)
+  Efectos:
+    - Muestra un borde inferior naranja (color corporativo Pollo Campero)
+    - Opacidad completa (100%) para resaltar visualmente
+*/
 .item-cat.active {
-  border-bottom-color: #ff8200;
-  opacity: 1;
+  border-bottom-color: #ff8200;  /* Borde inferior naranja (color corporativo) */
+  opacity: 1;                     /* Opacidad completa (100% visible) */
 }
 
+/* ============================================================
+   ESTILOS PARA TARJETAS DE PRODUCTOS
+   ============================================================ */
+
+/* 
+  CLASE: .card-prod
+  Propósito: Tarjeta que muestra un producto individual
+  Uso: En el grid de productos, cada tarjeta representa un producto
+  Efecto HOVER: 
+    - Se eleva 5px hacia arriba cuando el mouse pasa por encima
+    - Crea un efecto de "flotación" para indicar interactividad
+*/
 .card-prod:hover {
-  transform: translateY(-5px);
-  transition: 0.3s;
+  transform: translateY(-5px);  /* Desplaza la tarjeta 5px hacia arriba */
+  transition: 0.3s;             /* Transición suave de 0.3 segundos (misma duración que .item-cat) */
 }
 
+/* ============================================================
+   CONTENEDOR DEL TICKET / FACTURA (CARRITO)
+   ============================================================ */
+
+/* 
+  CLASE: .ticket-container
+  Propósito: Contenedor de la factura/resumen del carrito de compras
+  Comportamiento:
+    - Ocupa toda la altura de la ventana (100vh)
+    - Es "sticky" (se mantiene fijo al hacer scroll)
+    - Se pega a la parte superior (top: 0)
+  Uso: En la página del carrito, el contenedor del ticket/factura se mantiene visible al hacer scroll
+  Fuente: Familia tipográfica moderna de sistema (Segoe UI)
+*/
 .ticket-container {
-  height: 100vh;
-  position: sticky;
-  top: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh;                    /* Altura igual al 100% del viewport (toda la pantalla) */
+  position: sticky;                 /* Posicionamiento sticky (se comporta como relative + fixed) */
+  top: 0;                           /* Se pega a la parte superior cuando se hace scroll */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente moderna y legible */
 }
 
-.fw-black { font-weight: 900; }
+/* ============================================================
+   UTILITARIO DE PESO DE FUENTE
+   ============================================================ */
+
+/* 
+  CLASE: .fw-black
+  Propósito: Peso de fuente extremadamente negrita (900)
+  Uso: Para texto que necesita máxima jerarquía visual
+  Nota: Bootstrap normalmente tiene fw-bold (700), fw-bolder (800) y fw-black (900)
+  Complementa las utilidades de peso de fuente de Bootstrap
+*/
+.fw-black { font-weight: 900; }   /* Peso máximo de fuente (black/heavy) */

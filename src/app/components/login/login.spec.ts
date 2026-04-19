@@ -1,19 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router'; // Necesario si el componente usa routerLink
 
-import { Login } from './login';
+// 1. Asegúrate de que el nombre de la clase sea LoginComponent 
+// y que la ruta './login' sea la correcta respecto a este archivo.
+import { LoginComponent } from './login'; 
 
-describe('Login', () => {
-  let component: Login;
-  let fixture: ComponentFixture<Login>;
+describe('LoginComponent', () => {
+  let component: LoginComponent;
+  let fixture: ComponentFixture<LoginComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Login],
+      // 2. Importamos LoginComponent (asumiendo que es Standalone)
+      imports: [LoginComponent],
+      // 3. Proporcionamos el Router por si el HTML del login tiene enlaces
+      providers: [provideRouter([])] 
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Login);
+    fixture = TestBed.createComponent(LoginComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    
+    // Detectar cambios iniciales
+    fixture.detectChanges();
   });
 
   it('should create', () => {

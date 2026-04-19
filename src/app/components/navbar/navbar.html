@@ -1,23 +1,118 @@
+<!-- ============================================================
+     BARRA DE NAVEGACIÓN (NAVBAR) - POLLO CAMPERO
+     ============================================================
+     Componente de navegación principal que aparece en todas las páginas
+     Permite acceder a Inicio, Menú, Carrito y Login
+-->
+
+<!-- 
+  ETIQUETA <nav>: Define una sección de navegación
+  CLASES DE BOOTSTRAP:
+  - "navbar": Componente base de barra de navegación de Bootstrap
+  - "navbar-expand-lg": Se expande en pantallas grandes (lg = ≥992px)
+                        En pantallas más pequeñas se colapsa
+  - "shadow-sm": Sombra pequeña (Bootstrap)
+  - "py-2": Padding vertical de 0.5rem (8px) arriba y abajo
+  
+  ESTILO INLINE:
+  - style="background-color: #a4b01d !important;" → Fondo verde oliva característico
+  - !important: Sobrescribe cualquier otro estilo de fondo
+-->
 <nav class="navbar navbar-expand-lg shadow-sm py-2" style="background-color: #a4b01d !important;">
+  
+  <!-- 
+    CONTENEDOR PRINCIPAL
+    - "container": Clase de Bootstrap que centra el contenido y da márgenes responsivos
+  -->
   <div class="container">
+    
+    <!-- 
+      MARCA / LOGO (Brand)
+      - "navbar-brand": Clase de Bootstrap para la marca/logo del navbar
+      - routerLink="/": Enlace de Angular que navega a la ruta raíz (página principal)
+    -->
     <a class="navbar-brand" routerLink="/">
+      
+      <!-- 
+        LOGO DE POLLO CAMPERO
+        - src: Ruta del logo en formato WebP
+        - alt: Texto alternativo "Pollo Campero"
+        - style="height: 65px;" → Altura fija de 65 píxeles (ancho automático)
+      -->
       <img src="assets/logo/Pollo_Campero_Logo-2024.webp" alt="Pollo Campero" style="height: 65px;">
     </a>
     
+    <!-- 
+      CONTENEDOR DE ENLACES (lado derecho)
+      - "ms-auto": Margen izquierdo automático (empuja el contenido a la derecha)
+      - "d-flex": Display flex (distribución flexible)
+      - "align-items-center": Centra los elementos verticalmente
+    -->
     <div class="ms-auto d-flex align-items-center">
+      
+      <!-- 
+        ENLACE: INICIO
+        - "nav-link": Clase de Bootstrap para enlaces de navegación
+        - "px-3": Padding horizontal de 1rem (16px) izquierda y derecha
+        - "text-white": Texto de color blanco
+        - "fw-bold": Texto en negrita
+        - routerLink="/": Navega a la ruta raíz
+      -->
       <a class="nav-link px-3 text-white fw-bold" routerLink="/">Inicio</a>
+      
+      <!-- 
+        ENLACE: MENÚ / PRODUCTOS
+        - routerLink="/productos": Navega a la ruta de productos
+      -->
       <a class="nav-link px-3 text-white fw-bold" routerLink="/productos">Menú</a>
 
+      <!-- 
+        BOTÓN DEL CARRITO DE COMPRAS
+        - "btn-cart-nav": Clase CSS personalizada (fondo naranja, bordes redondeados, etc.)
+        - "d-flex": Display flex para alinear ícono y texto
+        - "align-items-center": Centra verticalmente el contenido
+        - "me-3": Margen derecho de 1rem (16px)
+        - routerLink="/carrito": Navega a la ruta del carrito
+      -->
       <button class="btn-cart-nav d-flex align-items-center me-3" routerLink="/carrito">
+        
+        <!-- 
+          ÍCONO DEL CARRITO
+          - "me-2": Margen derecho de 0.5rem (8px)
+          - 🛒: Emoji de carrito de compras
+        -->
         <span class="me-2">🛒</span> 
+        
+        <!-- 
+          TEXTO "MI PEDIDO"
+          - "d-none d-md-inline": Clases de Bootstrap responsivas:
+              * d-none: Oculto por defecto
+              * d-md-inline: Visible en pantallas medianas o más grandes (≥768px)
+        -->
         <span class="d-none d-md-inline">Mi Pedido</span>
+        
+        <!-- 
+          BADGE/CONTADOR DEL CARRITO (condicional)
+          - @if (cartCount() > 0): Directiva de Angular - solo muestra si hay items
+          - "badge": Componente de Bootstrap para etiquetas/contadores
+          - "rounded-pill": Bordes completamente redondeados (forma de píldora)
+          - "bg-danger": Fondo rojo (Bootstrap)
+          - "ms-2": Margen izquierdo de 0.5rem (8px)
+          - "shadow-sm": Sombra pequeña
+          - "border border-light": Borde blanco alrededor del contador
+        -->
         @if (cartCount() > 0) {
           <span class="badge rounded-pill bg-danger ms-2 shadow-sm border border-light">
-            {{ cartCount() }}
+            {{ cartCount() }}  <!-- Muestra la cantidad de items en el carrito -->
           </span>
         }
       </button>
 
+      <!-- 
+        ENLACE: INICIAR SESIÓN
+        - routerLink="/login": Navega a la ruta de login
+        - "login-access": Clase CSS personalizada (cursor pointer, borde divisor, etc.)
+      -->
       <a routerLink="/login" class="nav-link login-access">
         <span class="text-white fw-bold">Iniciar Sesión</span>
       </a>

@@ -1,34 +1,138 @@
+<!-- 
+  ============================================================
+  PÁGINA DE LOGIN / FORMULARIO DE ACCESO
+  ============================================================
+  Esta es la pantalla de inicio de sesión donde los usuarios
+  ingresan sus credenciales para acceder a la aplicación.
+-->
+
+<!-- 
+  CONTENEDOR PRINCIPAL DE LA PÁGINA DE LOGIN
+  - "login-page": Clase personalizada que probablemente define:
+      * Fondo de pantalla (quizás una imagen o color sólido)
+      * Centrado vertical y horizontal del contenido
+      * Altura completa de la ventana (min-height: 100vh)
+-->
 <div class="login-page">
+  
+  <!-- 
+    TARJETA DE LOGIN (FORMULARIO)
+    - "login-card": Clase personalizada que define:
+        * Fondo blanco
+        * Bordes redondeados
+        * Padding interno
+        * Sombra sutil
+        * Ancho máximo (ej: 450px)
+    - "shadow-lg": Clase de Bootstrap que aplica una sombra grande
+  -->
   <div class="login-card shadow-lg">
+    
+    <!-- 
+      ENCABEZADO DEL FORMULARIO (LOGO + TÍTULO + DESCRIPCIÓN)
+      - "text-center": Clase de Bootstrap para centrar el texto
+      - "mb-4": Margen inferior de 1.5rem (24px)
+    -->
     <div class="text-center mb-4">
+      
+      <!-- 
+        LOGO DE POLLO CAMPERO
+        - src: Ruta del logo en formato WebP
+        - alt: Texto alternativo "Campero"
+        - class "form-logo": Clase personalizada que define tamaño del logo
+      -->
       <img src="assets/logo/Pollo_Campero_Logo-2024.webp" alt="Campero" class="form-logo">
+      
+      <!-- 
+        TÍTULO PRINCIPAL
+        - "fw-bold": Clase de Bootstrap para texto en negrita
+        - "text-dark": Clase de Bootstrap para color gris oscuro
+        - "mt-2": Margen superior de 0.5rem (8px)
+      -->
       <h2 class="fw-bold text-dark mt-2">¡Hola, Campero!</h2>
+      
+      <!-- 
+        SUBTÍTULO / DESCRIPCIÓN
+        - "text-muted": Clase de Bootstrap para texto gris tenue
+      -->
       <p class="text-muted">Completa tus datos para continuar</p>
     </div>
 
+    <!-- 
+      FORMULARIO DE INGRESO DE DATOS
+      - Etiqueta <form>: Contenedor de campos del formulario
+    -->
     <form>
+      
+      <!-- 
+        CAMPO: NOMBRE DE USUARIO
+        - "mb-3": Margen inferior de 1rem (16px)
+      -->
       <div class="mb-3">
+        <!-- 
+          ETIQUETA DEL CAMPO
+          - "form-label": Clase de Bootstrap para estilos de etiquetas
+          - "fw-bold": Negrita
+        -->
         <label class="form-label fw-bold">Nombre de Usuario</label>
+        
+        <!-- 
+          INPUT TEXT
+          - "form-control": Clase de Bootstrap para estilos de campos de entrada
+          - placeholder: Texto de ejemplo que aparece dentro del campo
+        -->
         <input type="text" class="form-control" placeholder="Ej. Campero123">
       </div>
 
+      <!-- 
+        CAMPO: CORREO ELECTRÓNICO
+        - type="email": Validación básica de email (navegador)
+      -->
       <div class="mb-3">
         <label class="form-label fw-bold">Correo Electrónico</label>
         <input type="email" class="form-control" placeholder="correo@ejemplo.com">
       </div>
 
+      <!-- 
+        CAMPO: CONTRASEÑA
+        - type="password": Los caracteres se ocultan con •••• 
+      -->
       <div class="mb-3">
         <label class="form-label fw-bold">Contraseña</label>
         <input type="password" class="form-control" placeholder="••••••••">
       </div>
 
+      <!-- 
+        CAMPO: EDAD
+        - type="number": Solo permite ingresar números
+        - "mb-4": Margen inferior de 1.5rem (24px) - más espacio antes de los botones
+      -->
       <div class="mb-4">
         <label class="form-label fw-bold">Edad</label>
         <input type="number" class="form-control" placeholder="Tu edad">
       </div>
 
+      <!-- 
+        CONTENEDOR DE BOTONES
+        - "d-grid": Clase de Bootstrap que convierte el contenedor en grid
+        - "gap-2": Espacio de 0.5rem (8px) entre los botones
+      -->
       <div class="d-grid gap-2">
+        
+        <!-- 
+          BOTÓN: INICIAR SESIÓN
+          - type="button": Previene envío automático del formulario
+          - "btn": Clase base de Bootstrap para botones
+          - "btn-campero-green": Clase personalizada (verde característico de Pollo Campero)
+          - "py-2": Padding vertical de 0.5rem (8px)
+          - "fw-bold": Texto en negrita
+        -->
         <button type="button" class="btn btn-campero-green py-2 fw-bold">INICIAR SESIÓN</button>
+        
+        <!-- 
+          BOTÓN: REGISTRARSE
+          - "btn-outline-danger": Bootstrap - botón con borde rojo y fondo transparente
+          - El color rojo (danger) contrasta con el verde del otro botón
+        -->
         <button type="button" class="btn btn-outline-danger py-2 fw-bold">REGISTRARSE</button>
       </div>
     </form>

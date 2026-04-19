@@ -1,25 +1,33 @@
+/* ============================================================
+   CONTENEDOR PRINCIPAL
+   Define el fondo de la página y centra la factura
+   ============================================================ */
 .invoice-container-main {
     padding: 20px;
-    background: #f4f4f4;
+    background: #f4f4f4; /* Gris claro de fondo para resaltar la factura */
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
+/* Tarjeta física de la factura (estilo ticket) */
 .invoice-card-digital {
     width: 100%;
     max-width: 450px;
     background: white;
-    border-radius: 0; /* Estilo ticket */
+    border-radius: 0; /* Bordes rectos para simular papel cortado */
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    border-top: 8px solid #a4b223; /* Cambiado a Verde Campero */
+    border-top: 8px solid #a4b223; /* Acento de color institucional en la parte superior */
     padding: 30px;
 }
 
-/* Header */
+/* ============================================================
+   ENCABEZADO (Header)
+   Logo, nombre de la marca y metadatos
+   ============================================================ */
 .invoice-header-pro {
     text-align: center;
-    border-bottom: 2px dashed #ddd;
+    border-bottom: 2px dashed #ddd; /* Línea punteada estilo prepicado */
     padding-bottom: 20px;
     margin-bottom: 20px;
 }
@@ -42,10 +50,11 @@
     color: #666;
 }
 
+/* Etiqueta de tipo de documento (ej: "FACTURA" o "TICKET") */
 .ticket-badge {
     display: inline-block;
-    background: #a4b223; /* Cambiado a Verde Campero */
-    color: white; /* Cambiado a blanco para mejor contraste con el verde */
+    background: #a4b223;
+    color: white;
     padding: 2px 10px;
     border-radius: 4px;
     font-size: 0.7rem;
@@ -53,6 +62,7 @@
     margin-top: 10px;
 }
 
+/* Información adicional como Fecha, No. de Factura, etc. */
 .invoice-meta-info {
     display: flex;
     flex-direction: column;
@@ -61,12 +71,15 @@
     margin-top: 5px;
 }
 
-/* Tabla de Items */
+/* ============================================================
+   TABLA DE PRODUCTOS/ITEMS
+   ============================================================ */
 .invoice-table-items {
     width: 100%;
     margin-bottom: 20px;
 }
 
+/* Encabezados de columna discretos */
 .invoice-table-items th {
     text-align: left;
     font-size: 0.8rem;
@@ -75,20 +88,25 @@
     padding-bottom: 10px;
 }
 
+/* Celdas de la tabla con línea divisoria fina */
 .invoice-table-items td {
     padding: 10px 0;
     border-bottom: 1px solid #f0f0f0;
     font-size: 0.95rem;
 }
 
+/* Utilidades de alineación de texto */
 .text-center { text-align: center; }
 .text-end { text-align: right; }
 
-/* Totales */
+/* ============================================================
+   RESUMEN Y TOTALES
+   ============================================================ */
 .invoice-summary-pro {
     margin-top: 20px;
 }
 
+/* Filas para Subtotal, IVA, etc. */
 .summary-line {
     display: flex;
     justify-content: space-between;
@@ -97,23 +115,28 @@
     color: #666;
 }
 
+/* Fila de Total Principal con énfasis visual */
 .total-highlight {
     display: flex;
     justify-content: space-between;
     margin-top: 15px;
     padding-top: 15px;
-    border-top: 2px solid #333;
+    border-top: 2px solid #333; /* Línea gruesa para separar el total */
     font-weight: 900;
     font-size: 1.2rem;
-    color: #a4b223; /* Cambiado a Verde Campero */
+    color: #a4b223;
 }
 
-/* Footer Factura */
+/* ============================================================
+   PIE DE PÁGINA (Footer)
+   Código de barras y mensajes finales
+   ============================================================ */
 .invoice-footer-pro {
     text-align: center;
     margin-top: 30px;
 }
 
+/* Generador de patrón visual para simular un código de barras */
 .fake-barcode {
     width: 100%;
     height: 40px;
@@ -126,7 +149,10 @@
     color: #888;
 }
 
-/* Botones */
+/* ============================================================
+   BOTONES DE ACCIÓN
+   Fuera de la factura física para interfaz de usuario
+   ============================================================ */
 .action-buttons {
     margin-top: 30px;
     display: flex;
@@ -142,6 +168,19 @@
     transition: 0.3s;
 }
 
-.btn-new { background: #eee; color: #333; }
-.btn-pdf { background: #ff6f00; color: white; }
-.btn-pdf:hover { background: #e65100; transform: translateY(-2px); }
+/* Botón secundario */
+.btn-new { 
+    background: #eee; 
+    color: #333; 
+}
+
+/* Botón primario con efecto hover */
+.btn-pdf { 
+    background: #ff6f00; 
+    color: white; 
+}
+
+.btn-pdf:hover { 
+    background: #e65100; 
+    transform: translateY(-2px); /* Pequeño salto al pasar el mouse */
+}
